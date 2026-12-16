@@ -17,7 +17,7 @@ API documentation: <https://domain-reseller-api.de/dokumentation>
 | **Nameservers** | Custom nameservers or the managed DNS (`ns1/ns2.domain-reseller-api.de`), switching in both directions |
 | **Glue records** | Register, modify and delete child nameservers (hosts below the domain; HostBill's label `ns1` becomes `ns1.<domain>`) |
 | **Registrar lock** | Read and set the transfer lock where the TLD supports it |
-| **ID protection** | WHOIS privacy for OpenProvider TLDs, otherwise the WHOIS protection flag of the owner contact; enabled after registration when ordered with the domain |
+| **ID protection** | WHOIS privacy for supported TLDs (natural persons), otherwise the WHOIS protection flag of the owner contact; enabled after registration when ordered with the domain |
 | **DNS management** | Record management on the managed DNS (enabling it switches the domain to the managed nameservers) |
 | **EPP code** | Retrieves the auth code |
 | **Sync** | Status, expiry date, nameservers and ID protection |

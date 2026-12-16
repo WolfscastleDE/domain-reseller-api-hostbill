@@ -1726,9 +1726,9 @@ class DomainResellerApiTest extends TestCase
     {
         $this->module->options['idprotection'] = 0;
 
-        // Vautron TLDs: whois-privacy is OpenProvider-only (400) → contact protection flag
+        // TLD without WHOIS privacy service (400) → contact protection flag
         $this->apiMock->method('setWhoisPrivacy')->willReturn([
-            'success' => false, 'error' => 'WHOIS privacy is only available for OpenProvider domains', 'code' => 400,
+            'success' => false, 'error' => 'WHOIS privacy is not available for this TLD. Use the contact-level WHOIS protection flag instead.', 'code' => 400,
         ]);
         $this->apiMock->method('getDomain')->willReturn([
             'success' => true, 'data' => ['contacts' => ['owner' => 'H-OWN']], 'code' => 200,

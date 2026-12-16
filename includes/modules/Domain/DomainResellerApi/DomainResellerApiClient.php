@@ -307,7 +307,7 @@ class DomainResellerApiClient
     }
 
     /**
-     * PUT /domains/:domain/whois-privacy (OpenProvider TLDs, natural persons only).
+     * PUT /domains/:domain/whois-privacy (supported TLDs, natural persons only).
      * Enabling requires the registrant's acceptance of the WPP terms.
      */
     public function setWhoisPrivacy(string $domain, bool $enabled, bool $acceptWppTerms = false): array

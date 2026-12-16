@@ -1000,7 +1000,7 @@ class DomainResellerApi extends DomainModule
     // =====================================================================
 
     /**
-     * WHOIS privacy of OpenProvider TLDs (whoisPrivacy), otherwise the WHOIS
+     * WHOIS privacy of supported TLDs (whoisPrivacy), otherwise the WHOIS
      * protection flag of the owner contact.
      */
     public function getIDProtection()
@@ -1029,7 +1029,7 @@ class DomainResellerApi extends DomainModule
     /**
      * Enable/disable ID protection. Enabling sends acceptWppTerms: the
      * registrant accepts the WPP terms by ordering ID protection in HostBill.
-     * Domains that are not routed to OpenProvider (HTTP 400) fall back to the
+     * Domains without a WHOIS privacy service (HTTP 400) fall back to the
      * WHOIS protection flag of the owner contact.
      */
     public function updateIDProtection()
@@ -1051,8 +1051,8 @@ class DomainResellerApi extends DomainModule
     }
 
     /**
-     * Set WHOIS privacy (OpenProvider TLDs) or, for domains that are not routed
-     * to OpenProvider (HTTP 400), the WHOIS protection flag of the owner contact.
+     * Set WHOIS privacy (supported TLDs) or, for domains without a WHOIS
+     * privacy service (HTTP 400), the WHOIS protection flag of the owner contact.
      */
     private function applyIdProtection(string $domain, bool $enabled): array
     {
